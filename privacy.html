@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; media-src blob:; img-src 'self' blob: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+    <title>Privacy | Video to GIF</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <section id="consent" aria-labelledby="ct" hidden>
+        <h2 id="ct" tabindex="-1">Analytics cookies</h2>
+        <p>May we use Google Analytics cookies to count visits? The GIF maker works the same either way. <a
+                href="privacy.html">Privacy details</a></p>
+        <button type="button" id="accept">Accept</button> <button type="button" id="reject">Reject</button>
+    </section>
+    <main id="main">
+        <h1>Privacy notice</h1>
+        <p>Last updated 22 December 2026. Run by Jakob, contact <a href="mailto:jakob@jakoballen.dev">jakob@jakoballen.dev</a>.</p>
+        <h2>Your videos and GIFs</h2>
+        <p>They are processed on your device and are never sent to us or anyone else by this site.</p>
+        <h2>Hosting</h2>
+        <p>Our host, Netflify, may log your IP address and browser details to deliver and protect the site. We rely
+            on legitimate interests for this. See the host’s privacy policy for how long logs are kept.</p>
+        <h2>Analytics</h2>
+        <p>If analytics is switched on and you accept, Google Analytics sets cookies and receives usage data, such as
+            pages visited and device type. Google may process it in the United States. The legal basis is your consent,
+            and data is kept for 14 months. If you reject, Google Analytics is not loaded. You can change your
+            choice with “Cookie settings” at the bottom of any page. Your choice is saved in your browser.</p>
+        <h2>Your rights</h2>
+        <p>You can ask to see, correct, delete, restrict or receive a copy of your personal data, or object to its use.
+            You can withdraw consent at any time with “Cookie settings”.</p>
+        <p>We don’t collect your name or email through this site, so we may be unable to find your analytics records
+            unless you send us the ID stored in your browser’s <code>_ga</code> cookie. Copy it before rejecting
+            cookies, because rejecting deletes it. We will reply within one month.</p>
+        <p>Email <a href="mailto:jakob@jakoballen.dev">jakob@jakoballen.dev</a>, or complain to your data protection authority.</p>
+    </main>
+    <footer>
+        <p>A free GIF maker that runs entirely in your browser. Your videos are never uploaded.</p>
+        <p><a href="index.html">Home</a> | <a href="privacy.html">Privacy</a> | <a
+                href="https://github.com/YOUR-USERNAME/video-to-gif">Source code on GitHub</a></p>
+        <button type="button" class="alt" id="cookie-settings" hidden>Cookie settings</button>
+    </footer>
+    <script src="consent.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; media-src blob:; img-src 'self' blob: https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com">
+    <title>Video to GIF</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <section id="consent" aria-labelledby="ct" hidden>
+        <h2 id="ct" tabindex="-1">Analytics cookies</h2>
+        <p>May we use Google Analytics cookies to count visits? The GIF maker works the same either way. <a
+                href="privacy.html">Privacy details</a></p>
+        <button type="button" id="accept">Accept</button> <button type="button" id="reject">Reject</button>
+    </section>
+    <main id="main">
+        <header><span class="logo" aria-hidden="true">GIF</span>
+            <h1>Video to GIF</h1>
+        </header>
+        <p>Turn a video clip into a GIF for posts and messages. Your video never leaves your device.</p>
+        <div id="intro">
+            <h2 tabindex="-1">How it works</h2>
+            <ol>
+                <li>Choose a video.</li>
+                <li>Trim it (up to 15 seconds) and crop it.</li>
+                <li>Tap “Make GIF”. Size and quality are picked for you.</li>
+                <li>Save it to Photos, then attach it anywhere.</li>
+            </ol>
+            <label id="drop"><span><b>Choose a video</b><br>or drop one here</span><input id="file" type="file"
+                    accept="video/*"></label>
+        </div>
+        <p id="msg" role="status"></p>
+
+        <section id="edit" hidden>
+            <h2 tabindex="-1">Edit your clip</h2>
+            <div class="stage">
+                <div class="wrap"><video id="v" muted playsinline preload="auto"></video>
+                    <div id="box" aria-hidden="true"><i class="nw"></i><i class="ne"></i><i class="sw"></i><i
+                            class="se"></i></div>
+                </div>
+            </div>
+            <p>Drag the box or its corners to crop.</p>
+            <details class="panel">
+                <summary>Crop with sliders instead</summary><label for="cx">Left edge</label><input id="cx" type="range"
+                    min="0" max="100"><label for="cy">Top edge</label><input id="cy" type="range" min="0"
+                    max="100"><label for="cw">Width</label><input id="cw" type="range" min="15" max="100"><label
+                    for="ch">Height</label><input id="ch" type="range" min="15" max="100"><button type="button"
+                    class="alt" id="reset">Reset crop</button>
+            </details>
+            <label>Start <b id="sl"></b><input id="s" type="range" min="0" step="0.1"></label>
+            <label>End <b id="el"></b><input id="e" type="range" min="0" step="0.1"></label>
+            <label for="preset">Make it for</label>
+            <select id="preset">
+                <option value="chat">Messages and DMs</option>
+                <option value="tumblr">Tumblr</option>
+                <option value="discord">Discord</option>
+                <option value="small">Small file</option>
+                <option value="best">Best quality</option>
+            </select>
+            <p id="hint">A good fit for texts and DMs. Stays under 10 MB.</p>
+            <button class="alt" id="play">Preview clip</button>
+            <button id="go">Make GIF</button>
+            <button class="alt again">Choose another video</button>
+        </section>
+
+        <section id="work" hidden>
+            <h2 tabindex="-1">Working</h2>
+            <p id="status" role="status"></p><progress id="bar" max="1" aria-label="GIF progress"></progress><button
+                class="alt" id="stop">Cancel</button>
+        </section>
+
+        <section id="out" hidden>
+            <h2 tabindex="-1">Your GIF is ready</h2>
+            <div class="stage"><img id="gif" alt="Your finished GIF"><canvas id="frame" role="img"
+                    aria-label="First frame of your GIF" hidden></canvas></div>
+            <p id="info"></p>
+            <button class="alt" id="pause">Pause animation</button>
+            <button id="share">Save or share</button>
+            <a class="btn alt" id="dl" download="clip.gif">Download</a>
+            <button class="alt" id="back">Edit again</button>
+            <button class="alt again">New video</button>
+            <p>On iPhone, tap “Save or share”, then “Save Image” to keep it animated in Photos.</p>
+        </section>
+    </main>
+    <footer>
+        <p>A free GIF maker that runs entirely in your browser. Your videos are never uploaded.</p>
+        <p><a href="index.html">Home</a> | <a href="privacy.html">Privacy</a> | <a
+                href="https://github.com/YOUR-USERNAME/video-to-gif">Source code on GitHub</a></p>
+        <button type="button" class="alt" id="cookie-settings" hidden>Cookie settings</button>
+    </footer>
+    <script src="consent.js"></script>
+    <script src="gif.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

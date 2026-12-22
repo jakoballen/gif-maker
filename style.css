@@ -1,0 +1,430 @@
+:root {
+    color-scheme: light;
+    --bg: #edeffc;
+    --card: #fff;
+    --ink: #1d1a45;
+    --soft: #5a5780;
+    --accent: #4a35e8;
+    --on: #fff
+}
+
+@media(prefers-color-scheme:dark) {
+    :root {
+        color-scheme: dark;
+        --bg: #14122b;
+        --card: #201d40;
+        --ink: #f0efff;
+        --soft: #b3b0da;
+        --accent: #a99bff;
+        --on: #14122b
+    }
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.5 ui-rounded, -apple-system, system-ui, sans-serif
+}
+
+main {
+    max-width: 34rem;
+    margin: auto;
+    padding: calc(2rem + env(safe-area-inset-top)) 1.25rem calc(3rem + env(safe-area-inset-bottom))
+}
+
+h1 {
+    font-size: 2.4rem;
+    line-height: 1.05;
+    margin: 0 0 .5rem;
+    letter-spacing: -.02em
+}
+
+p {
+    margin: .5rem 0
+}
+
+ol {
+    padding-left: 1.25rem;
+    color: var(--soft)
+}
+
+[hidden] {
+    display: none !important
+}
+
+#drop {
+    display: grid;
+    place-items: center;
+    min-height: 13rem;
+    margin: 1.5rem 0;
+    background: var(--card);
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    padding: 1rem;
+    --c: linear-gradient(var(--accent), var(--accent));
+    background-image: var(--c), var(--c), var(--c), var(--c), var(--c), var(--c), var(--c), var(--c);
+    background-repeat: no-repeat;
+    background-size: 36px 5px, 5px 36px;
+    background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+    background-size: 36px 5px, 5px 36px, 36px 5px, 5px 36px, 36px 5px, 5px 36px, 36px 5px, 5px 36px
+}
+
+#drop.over {
+    outline: 3px dashed var(--accent)
+}
+
+#drop input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px
+}
+
+#drop:focus-within {
+    outline: 3px solid var(--accent)
+}
+
+.stage {
+    text-align: center;
+    margin: 1.5rem 0
+}
+
+.wrap {
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+    line-height: 0
+}
+
+video {
+    max-width: 100%;
+    max-height: 55vh
+}
+
+#box {
+    position: absolute;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2000px #0008;
+    touch-action: none;
+    cursor: move
+}
+
+#box i {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background: var(--accent);
+    border: 3px solid #fff;
+    border-radius: 50%
+}
+
+.nw {
+    left: -4px;
+    top: -4px
+}
+
+.ne {
+    right: -4px;
+    top: -4px
+}
+
+.sw {
+    left: -4px;
+    bottom: -4px
+}
+
+.se {
+    right: -4px;
+    bottom: -4px
+}
+
+label {
+    display: block;
+    margin-top: 1rem
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: var(--accent);
+    height: 2rem
+}
+
+button,
+a.btn {
+    font: inherit;
+    font-weight: 700;
+    border: 2px solid var(--accent);
+    border-radius: 99px;
+    padding: .7rem 1.2rem;
+    background: var(--accent);
+    color: var(--on);
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+    margin: .5rem .25rem 0 0
+}
+
+button.alt,
+a.alt {
+    background: none;
+    color: var(--accent)
+}
+
+progress {
+    width: 100%;
+    accent-color: var(--accent)
+}
+
+#out img {
+    max-width: 100%;
+    max-height: 70vh
+}
+
+#msg {
+    font-weight: 700
+}
+
+h2 {
+    font-size: 1.4rem;
+    margin: 1rem 0 .5rem
+}
+
+h2:focus {
+    outline: none
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px
+}
+
+a {
+    color: var(--accent)
+}
+
+header {
+    display: flex;
+    gap: .9rem;
+    align-items: center
+}
+
+header h1 {
+    margin: 0
+}
+
+.logo {
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--on);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: .9rem
+}
+
+.panel,
+#intro ol {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 1rem 1.25rem
+}
+
+#intro ol {
+    padding-left: 2.5rem
+}
+
+li::marker {
+    color: var(--accent);
+    font-weight: 800
+}
+
+select {
+    display: block;
+    width: 100%;
+    font: inherit;
+    padding: .6rem;
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--ink);
+    border: 2px solid var(--accent)
+}
+
+summary {
+    cursor: pointer;
+    padding: .5rem 0;
+    font-weight: 700
+}
+
+canvas {
+    max-width: 100%;
+    max-height: 70vh
+}
+
+.skip {
+    position: absolute;
+    left: -999px
+}
+
+.skip:focus {
+    left: 1rem;
+    top: 1rem;
+    background: var(--card);
+    padding: .5rem
+}
+
+footer,
+#consent {
+    max-width: 34rem;
+    margin: auto;
+    padding: 1.25rem
+}
+
+footer {
+    border-top: 2px solid var(--card);
+    color: var(--soft);
+    font-size: .95rem
+}
+
+footer button {
+    font-size: .95rem;
+    padding: .4rem .9rem
+}
+
+#consent {
+    background: var(--card);
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    margin-top: 1rem
+}
+
+
+/* Consent pop-up: floats at the bottom without moving the page */
+#consent {
+    position: fixed;
+    z-index: 10;
+    left: 1rem;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    max-width: 32rem;
+    max-height: 50vh;
+    overflow: auto;
+    margin: 0 auto;
+    padding: .75rem 1rem;
+    font-size: .95rem;
+    box-shadow: 0 6px 24px #0004
+}
+
+#consent h2 {
+    font-size: 1rem;
+    margin: 0
+}
+
+#consent p {
+    margin: .25rem 0
+}
+
+#consent button {
+    padding: .4rem 1.2rem
+}
+
+/* Tablet and desktop */
+@media(min-width:800px) {
+
+    main,
+    footer {
+        max-width: 64rem
+    }
+
+    main {
+        padding-left: 2rem;
+        padding-right: 2rem
+    }
+
+    main:not(:has(#file)) {
+        max-width: 44rem
+    }
+
+    #intro {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        column-gap: 2rem;
+        align-items: stretch
+    }
+
+    #intro h2 {
+        grid-column: 1/-1
+    }
+
+    #intro ol,
+    #drop {
+        margin: 0;
+        min-height: 18rem
+    }
+
+    #edit,
+    #out {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 1fr);
+        grid-template-rows: repeat(11, auto) 1fr;
+        column-gap: 2.5rem;
+        align-content: start
+    }
+
+    #edit>*,
+    #out>* {
+        grid-column: 2;
+        justify-self: stretch
+    }
+
+    #edit>h2,
+    #out>h2 {
+        grid-column: 1/-1
+    }
+
+    #edit>.stage,
+    #out>.stage {
+        grid-column: 1;
+        grid-row: 2/13;
+        align-self: start;
+        margin: 0
+    }
+
+    #edit>button,
+    #out>button,
+    #out>a {
+        justify-self: start
+    }
+
+    video,
+    #out img,
+    canvas {
+        max-height: 70vh
+    }
+
+    /* Keep the footer at the bottom of the window on short pages */
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        min-height: 100dvh
+    }
+
+    main,
+    footer {
+        width: 100%
+    }
+
+    main {
+        flex: 1 0 auto
+    }
+}
